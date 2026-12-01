@@ -13,11 +13,15 @@
     --font-sans: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
     --gradient-brand: linear-gradient(90deg, #1146ff 0%, #01a3ff 49.04%, #00e69b 100%);
     --gradient-card-hover: linear-gradient(180deg, #f3f7f8 0%, #e0eef5 100%);
+    --site-header-height: 64px;
 }
 
 /* Templates page */
 .template-gallery {
-    padding: 64px 0 96px;
+    /* Pull the section up behind the transparent header so the page artwork
+       reaches the very top, exactly like the home hero. */
+    margin-top: calc(var(--site-header-height) * -1);
+    padding: calc(64px + var(--site-header-height)) 0 96px;
     background:
         radial-gradient(circle at 8% 0%, rgba(197, 241, 255, 0.38), transparent 32%),
         radial-gradient(circle at 42% 0%, rgba(248, 255, 197, 0.24), transparent 28%),
@@ -494,7 +498,7 @@ body:has(.download-page) {
 
 @media (max-width: 1023px) {
     .template-gallery {
-        padding: 48px 0 80px;
+        padding: calc(48px + var(--site-header-height)) 0 80px;
     }
 
     .template-gallery__grid {
@@ -513,7 +517,7 @@ body:has(.download-page) {
 
 @media (max-width: 767px) {
     .template-gallery {
-        padding: 40px 0 64px;
+        padding: calc(40px + var(--site-header-height)) 0 64px;
     }
 
     .template-gallery__inner,
@@ -657,8 +661,16 @@ a {
     -webkit-backdrop-filter: blur(20px);
 }
 
-body:has(.price-page) .site-header:not(.is-scrolled) {
-    border-bottom-color: rgba(217, 217, 217, 0.5);
+/*
+ * First-screen artwork on inner pages must reach the very top so the
+ * transparent header shows the page background instead of a white band.
+ * The pull-up is re-added as padding, so content positions do not change.
+ * Home and download already paint their artwork on the body element.
+ */
+.component-summary,
+.join-hero {
+    margin-top: calc(var(--site-header-height) * -1);
+    padding-top: var(--site-header-height);
 }
 
 body:has(.home-hero) .site-header {
@@ -2574,6 +2586,10 @@ html.site-reveal-ready .site-scroll-reveal.is-visible {
 }
 
 @media (max-width: 1280px) {
+    :root {
+        --site-header-height: 56px;
+    }
+
     .site-header {
         height: 56px;
     }
