@@ -2759,6 +2759,7 @@ html.site-reveal-ready .site-scroll-reveal.is-visible {
     .home-production-card {
         min-height: 0;
         padding: 40px 28px;
+        background-size: cover;
     }
 
     .home-performance__stage {
@@ -2922,10 +2923,13 @@ html.site-reveal-ready .site-scroll-reveal.is-visible {
     .site-footer .site-footer__nav {
         width: 100%;
         min-width: 0;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-        padding: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        column-gap: 16px;
+        row-gap: 6px;
+        padding: 14px 16px;
         border-top: 0;
         border-bottom: 1px solid #e5e7eb;
         box-sizing: border-box;
@@ -2952,7 +2956,11 @@ html.site-reveal-ready .site-scroll-reveal.is-visible {
         justify-self: start;
     }
 
-    .site-footer .site-footer__nav a:nth-child(even),
+    .site-footer .site-footer__nav a {
+        min-height: 24px;
+        line-height: 1.4;
+    }
+
     .site-footer .site-footer__meta > :last-child {
         justify-self: end;
     }
@@ -3001,12 +3009,14 @@ html.site-reveal-ready .site-scroll-reveal.is-visible {
         padding-top: 62px;
     }
 
-    .home-hero__title {
-        max-width: 360px;
-        margin-right: auto;
-        margin-left: auto;
+    .home-hero .home-hero__title {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        text-align: center;
+        text-wrap: balance;
         white-space: normal;
-        font-size: 34px;
+        font-size: clamp(26px, 7.6vw, 34px);
     }
 
     .home-hero__top-title-wrap {
@@ -3021,10 +3031,10 @@ html.site-reveal-ready .site-scroll-reveal.is-visible {
 
     .home-hero__title-icon {
         display: inline-block;
-        width: 37px;
-        height: 36px;
-        margin-left: 8px;
-        vertical-align: -6px;
+        width: 1.08em;
+        height: 1.05em;
+        margin-left: 0.22em;
+        vertical-align: -0.17em;
     }
 
     .home-hero__subtitle {
