@@ -1,9 +1,9 @@
 <!-- @k-url /terms --> 
 <layout id="main"><placeholder id="Main">
     <script env="server" type="module">
-        import { createJsonLdPage, jsonLdLabel } from "./utils.jsonld-i18n";
+        import { createJsonLdPage, getJsonLdPageUrl, jsonLdLabel } from "./utils.jsonld-i18n";
 
-        var pageJsonLdUrl = k.site.info.makeAbsUrl(k.request.url.split(/[?#]/)[0]);
+        var pageJsonLdUrl = getJsonLdPageUrl();
         var pageJsonLd = createJsonLdPage({
             url: pageJsonLdUrl,
             websiteId: k.site.info.makeAbsUrl("/") + "#website",

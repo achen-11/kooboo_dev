@@ -19,7 +19,7 @@
     templateCategories.forEach((category) => {
         const route = categoryRoutes.find(route => route.id === category.id);
         category.Slug = (route && route.slug) || categorySlug(category.Name) || category.id;
-        category.FilterUrl = k.site.multilingual.getUrl(categoryUrl(category.Slug));
+        category.FilterUrl = categoryUrl(category.Slug);
     });
 
     const routeCategory = String(k.request.get("category") || "")
@@ -31,7 +31,7 @@
         : templateCategories.find(category => category.Slug === "e-commerce") || templateCategories[0];
 
     if (!activeCategory && templateCategories.length) {
-        k.response.redirect(templateCategories[0].FilterUrl);
+        k.response.redirect(k.site.multilingual.getUrl(templateCategories[0].FilterUrl));
     }
 
     let templateItems = [];
@@ -105,7 +105,7 @@
 <section class="template-gallery" aria-labelledby="template-gallery-title">
     <div class="template-gallery__inner">
         <nav class="template-gallery__filters" aria-label="Template categories">
-            <a class="template-gallery__filter" k-for="category in templateCategories" repeat-self="true" k-attribute="class category.FilterClass; href category.FilterUrl; aria-current category.AriaCurrent" k-content="category.Name">E-commerce</a>
+            <a class="template-gallery__filter" k-for="category in templateCategories" repeat-self="true" k-href="{category.FilterUrl}" k-attribute="class category.FilterClass; aria-current category.AriaCurrent" k-content="category.Name">E-commerce</a>
         </nav>
 
         <div class="template-gallery__heading">

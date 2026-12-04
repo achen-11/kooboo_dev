@@ -4,7 +4,7 @@ export interface JsonLdLocalizedText {
   zh: string;
 }
 export interface JsonLdPageOptions {
-  url: string;
+  url?: string;
   websiteId: string;
   name: JsonLdLocalizedText;
   description: JsonLdLocalizedText;
@@ -88,6 +88,9 @@ export function getJsonLdAlternateUrl() {
     return "";
   }
 }
+export function getJsonLdPageUrl() {
+  return k.site.info.makeAbsUrl(String(k.request.url || "/").split(/[?#]/)[0]);
+}
 export function createJsonLdPage(options: JsonLdPageOptions) {
   const language = getJsonLdLanguage();
   const alternateLanguage = getJsonLdAlternateLanguage();
@@ -98,7 +101,7 @@ export function createJsonLdPage(options: JsonLdPageOptions) {
     name: cleanText(options.name[currentKey]),
     alternateName: cleanText(options.name[alternateKey]),
     description: cleanText(options.description[currentKey]),
-    url: options.url,
+    url: options.url || getJsonLdPageUrl(),
     websiteId: options.websiteId,
     language,
     alternateLanguage

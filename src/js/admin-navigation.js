@@ -47,8 +47,19 @@ function getRedirectLoginUrl() {
     return redirectUrl;
 }
 
+const LOCALIZED_ADMIN_PATH_RE = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(_Admin(?:\/.*)?)$/i;
+
+function normalizeAdminPathname(pathname) {
+    const match = (pathname || "").match(LOCALIZED_ADMIN_PATH_RE);
+    return match ? `/${match[1]}` : "";
+}
+
 function resolveAuthenticatedAdminUrl(target) {
     const targetUrl = new URL(target, window.location.origin);
+    const normalizedPathname = normalizeAdminPathname(targetUrl.pathname);
+    if (normalizedPathname) {
+        targetUrl.pathname = normalizedPathname;
+    }
     const redirectUrl = getRedirectLoginUrl();
     if (!redirectUrl) return targetUrl;
 
@@ -71,7 +82,9 @@ function initAuthenticatedAdminLinks() {
         if (link.hasAttribute("data-login-required")) return;
         const url = new URL(link.href, window.location.origin);
         if (url.origin !== window.location.origin && url.origin !== adminOrigin) return;
-        if (!/^\/_Admin(?:\/|$)/i.test(url.pathname)) return;
+        const normalizedPathname = normalizeAdminPathname(url.pathname);
+        if (!normalizedPathname) return;
+        url.pathname = normalizedPathname;
         link.href = resolveAuthenticatedAdminUrl(url).href;
     });
 }
